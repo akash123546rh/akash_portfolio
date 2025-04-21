@@ -1,119 +1,121 @@
-import { motion } from "framer-motion";
-import ThreeScene from "./ThreeScene";
+import React, { useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
+import ThreeCanvas from './ThreeCanvas';
+import { ArrowDown } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
-export default function HeroSection() {
+const HeroSection: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
   return (
     <section 
-      id="hero" 
-      className="min-h-screen flex items-center pt-20 relative overflow-hidden"
+      id="home" 
+      ref={sectionRef} 
+      className="min-h-screen relative flex flex-col justify-center items-center overflow-hidden"
     >
-      <div className="absolute inset-0 -z-10 opacity-20 dark:opacity-10">
-        <div className="absolute top-20 left-10 w-40 h-40 rounded-full bg-primary blur-3xl"></div>
-        <div className="absolute bottom-20 right-10 w-60 h-60 rounded-full bg-secondary blur-3xl"></div>
-      </div>
+      {/* 3D Canvas Background */}
+      <ThreeCanvas />
       
-      <div className="container mx-auto px-6 md:px-12 py-12 grid md:grid-cols-2 gap-8 items-center">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="order-2 md:order-1"
-        >
-          <motion.p 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="text-lg md:text-xl mb-4 text-secondary font-medium"
-          >
-            Hello, I'm
-          </motion.p>
-          
-          <motion.h1 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="font-poppins font-bold text-4xl md:text-5xl lg:text-6xl mb-4"
-          >
-            Rakesh
-            <motion.span 
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.7, duration: 0.8 }}
-              className="block text-primary mt-2"
-            >
-              Software Engineer
-            </motion.span>
-          </motion.h1>
-          
-          <motion.p 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.9, duration: 0.8 }}
-            className="text-lg opacity-90 mb-8 max-w-lg"
-          >
-            I build exceptional digital experiences with clean code and modern technologies.
-            Specialized in creating responsive and performant web applications.
-          </motion.p>
-          
+      <div className="container mx-auto px-6 py-24 pt-32 md:pt-0 relative z-10">
+        <div className="flex flex-col md:flex-row items-center justify-between">
           <motion.div 
+            className="md:w-1/2 text-center md:text-left"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.1, duration: 0.8 }}
-            className="flex flex-wrap gap-4"
+            transition={{ duration: 0.8 }}
           >
-            <motion.a 
-              whileHover={{ y: -5, boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)" }}
-              transition={{ type: "spring", stiffness: 400, damping: 10 }}
-              href="#contact" 
-              className="px-8 py-3 bg-primary text-white font-medium rounded-full hover:bg-opacity-90 transition-all transform shadow-lg"
-            >
-              Contact Me
-            </motion.a>
-            
-            <motion.a 
-              whileHover={{ y: -5 }}
-              transition={{ type: "spring", stiffness: 400, damping: 10 }}
-              href="#projects" 
-              className="px-8 py-3 border-2 border-primary text-primary font-medium rounded-full hover:bg-primary hover:text-white transition-all transform"
-            >
-              View Projects
-            </motion.a>
+            <h1 className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl mb-4 bg-clip-text text-transparent bg-gradient-to-r from-primary to-violet-500 dark:from-primary dark:to-violet-400">
+              Hi, I'm Rakesh
+            </h1>
+            <h2 className="text-xl md:text-2xl font-medium text-slate-700 dark:text-slate-300 mb-6">
+              Software Engineer & Full-Stack Developer
+            </h2>
+            <p className="text-slate-600 dark:text-slate-400 mb-8 text-lg max-w-xl">
+              I build exceptional digital experiences with modern technologies.
+              Focused on creating elegant, efficient, and user-friendly applications.
+            </p>
+            <div className="flex flex-wrap justify-center md:justify-start gap-4">
+              <Button 
+                size="lg" 
+                className="bg-primary hover:bg-primary/90 text-white shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                asChild
+              >
+                <a href="#projects">View My Work</a>
+              </Button>
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="border-primary text-primary hover:bg-primary/10 transition transform hover:-translate-y-1"
+                asChild
+              >
+                <a href="#contact">Contact Me</a>
+              </Button>
+            </div>
           </motion.div>
-        </motion.div>
-        
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1 }}
-          className="order-1 md:order-2 flex justify-center"
-        >
+          
+          {/* 3D Avatar Container */}
           <motion.div 
-            animate={{ y: [0, -10, 0] }}
-            transition={{ 
-              repeat: Infinity, 
-              duration: 3,
-              ease: "easeInOut" 
-            }}
-            className="w-full max-w-md mx-auto"
+            className="md:w-1/2 mt-16 md:mt-0 flex justify-center"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.2 }}
           >
-            <ThreeScene className="w-full h-[400px]" />
+            <div className="relative w-64 h-64 md:w-80 md:h-80 animate-float">
+              <div className="w-full h-full rounded-full bg-gradient-to-br from-primary/40 to-violet-500/40 absolute"></div>
+              <div className="w-full h-full flex items-center justify-center">
+                <div className="w-56 h-56 md:w-72 md:h-72 rounded-full glass shadow-2xl flex items-center justify-center overflow-hidden">
+                  {/* This will be replaced by the Three.js model */}
+                  <div className="w-full h-full bg-gradient-to-br from-primary/20 to-violet-500/20 flex items-center justify-center">
+                    <span className="text-9xl opacity-50">R</span>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Tech particles orbiting */}
+              <motion.div 
+                className="absolute top-0 left-1/4 w-10 h-10 rounded-full glass flex items-center justify-center"
+                animate={{ y: [0, -10, 0] }}
+                transition={{ repeat: Infinity, duration: 3 }}
+              >
+                <svg className="w-6 h-6 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 16.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5.67-1.5 1.5-1.5zM10.5 12c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5-1.5.67-1.5 1.5zm0-6c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5-1.5.67-1.5 1.5z"/>
+                </svg>
+              </motion.div>
+              
+              <motion.div 
+                className="absolute bottom-8 right-0 w-12 h-12 rounded-full glass flex items-center justify-center"
+                animate={{ y: [0, 8, 0] }}
+                transition={{ repeat: Infinity, duration: 2 }}
+              >
+                <svg className="w-8 h-8 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </motion.div>
+              
+              <motion.div 
+                className="absolute top-1/3 -right-4 w-8 h-8 rounded-full glass flex items-center justify-center"
+                animate={{ opacity: [0.5, 1, 0.5] }}
+                transition={{ repeat: Infinity, duration: 2.5 }}
+              >
+                <svg className="w-5 h-5 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M4 2h16a2 2 0 012 2v16a2 2 0 01-2 2H4a2 2 0 01-2-2V4a2 2 0 012-2zm11.414 10l2.293-2.293a1 1 0 00-1.414-1.414L14 10.586l-2.293-2.293a1 1 0 10-1.414 1.414L12.586 12l-2.293 2.293a1 1 0 101.414 1.414L14 13.414l2.293 2.293a1 1 0 001.414-1.414L15.414 12z"/>
+                </svg>
+              </motion.div>
+            </div>
           </motion.div>
-        </motion.div>
+        </div>
       </div>
       
+      {/* Scroll Indicator */}
       <motion.div 
-        animate={{ y: [0, 8, 0] }}
-        transition={{ 
-          repeat: Infinity, 
-          duration: 1.5,
-          ease: "easeInOut" 
-        }}
         className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+        animate={{ y: [0, 10, 0] }}
+        transition={{ repeat: Infinity, duration: 1.5 }}
       >
-        <a href="#skills" className="text-primary">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"/></svg>
-        </a>
+        <ArrowDown className="h-6 w-6 text-primary" />
       </motion.div>
     </section>
   );
-}
+};
+
+export default HeroSection;

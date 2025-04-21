@@ -1,11 +1,4 @@
-import { 
-  users, 
-  contactSubmissions, 
-  type User, 
-  type InsertUser, 
-  type ContactSubmission, 
-  type InsertContactSubmission 
-} from "@shared/schema";
+import { users, type User, type InsertUser, type ContactMessage, type InsertContactMessage } from "@shared/schema";
 
 // modify the interface with any CRUD methods
 // you might need
@@ -14,20 +7,20 @@ export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
-  saveContactSubmission(submission: InsertContactSubmission): Promise<ContactSubmission>;
+  createContactMessage(message: InsertContactMessage): Promise<ContactMessage>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<number, User>;
-  private contactSubmissions: Map<number, ContactSubmission>;
+  private contactMessages: Map<number, ContactMessage>;
   currentId: number;
-  contactSubmissionId: number;
+  currentContactId: number;
 
   constructor() {
     this.users = new Map();
-    this.contactSubmissions = new Map();
+    this.contactMessages = new Map();
     this.currentId = 1;
-    this.contactSubmissionId = 1;
+    this.currentContactId = 1;
   }
 
   async getUser(id: number): Promise<User | undefined> {
@@ -47,16 +40,16 @@ export class MemStorage implements IStorage {
     return user;
   }
 
-  async saveContactSubmission(submission: InsertContactSubmission): Promise<ContactSubmission> {
-    const id = this.contactSubmissionId++;
-    const createdAt = new Date();
-    const contactSubmission: ContactSubmission = { 
-      ...submission, 
-      id, 
-      createdAt 
+  async createContactMessage(insertMessage: InsertContactMessage): Promise<ContactMessage> {
+    const id = this.currentContactId++;
+    const now = new Date();
+    const message: ContactMessage = { 
+      ...insertMessage, 
+      id,
+      createdAt: now 
     };
-    this.contactSubmissions.set(id, contactSubmission);
-    return contactSubmission;
+    this.contactMessages.set(id, message);
+    return message;
   }
 }
 

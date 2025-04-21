@@ -24,8 +24,21 @@ const HeroSection: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h1 className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl mb-4 bg-clip-text text-transparent bg-gradient-to-r from-primary to-violet-500 dark:from-primary dark:to-violet-400">
-              Hi, I'm Rakesh
+            <h1 className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl mb-4">
+              <span className="relative">
+                <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-violet-500 dark:from-primary dark:to-violet-400">
+                  Hi, I'm <span className="relative inline-block">
+                    Rakesh
+                    <motion.span 
+                      className="absolute -bottom-1 left-0 w-full h-1 bg-gradient-to-r from-primary to-violet-500"
+                      initial={{ width: 0 }}
+                      animate={{ width: "100%" }}
+                      transition={{ duration: 0.8, delay: 1 }}
+                    />
+                  </span>
+                </span>
+                <div className="absolute -z-10 top-0 left-0 w-full h-full opacity-10 blur-sm bg-gradient-to-r from-primary to-violet-500"></div>
+              </span>
             </h1>
             <h2 className="text-xl md:text-2xl font-medium text-slate-700 dark:text-slate-300 mb-6">
               Software Engineer & Full-Stack Developer
@@ -74,9 +87,30 @@ const HeroSection: React.FC = () => {
               <div className="w-full h-full rounded-full bg-gradient-to-br from-primary/40 to-violet-500/40 absolute"></div>
               <div className="w-full h-full flex items-center justify-center">
                 <div className="w-56 h-56 md:w-72 md:h-72 rounded-full glass shadow-2xl flex items-center justify-center overflow-hidden">
-                  {/* This will be replaced by the Three.js model */}
-                  <div className="w-full h-full bg-gradient-to-br from-primary/20 to-violet-500/20 flex items-center justify-center">
-                    <span className="text-9xl opacity-50">R</span>
+                  {/* 3D SVG for Rakesh */}
+                  <div className="w-full h-full bg-gradient-to-br from-primary/20 to-violet-500/20 flex items-center justify-center relative group perspective-[1000px]">
+                    <div className="absolute w-full h-full transform-style-preserve-3d group-hover:rotate-y-12 group-hover:rotate-x-12 transition-transform duration-500">
+                      {/* 3D layered SVG */}
+                      <svg className="w-full h-full absolute top-0 left-0 z-10 drop-shadow-[0_0_8px_rgba(var(--primary-rgb),0.5)]" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <text x="50" y="55" fontSize="45" fontWeight="bold" fontFamily="serif" dominantBaseline="middle" textAnchor="middle" fill="currentColor">R</text>
+                        <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" strokeWidth="1" className="opacity-60" />
+                        <path d="M 50,10 A 40,40 0 0 1 90,50" fill="none" stroke="currentColor" strokeWidth="2" className="opacity-80" />
+                        <path d="M 90,50 A 40,40 0 0 1 50,90" fill="none" stroke="currentColor" strokeWidth="2" className="opacity-80" />
+                        <path d="M 50,90 A 40,40 0 0 1 10,50" fill="none" stroke="currentColor" strokeWidth="2" className="opacity-80" />
+                        <path d="M 10,50 A 40,40 0 0 1 50,10" fill="none" stroke="currentColor" strokeWidth="2" className="opacity-80" />
+                      </svg>
+                      
+                      {/* Background layers for 3D effect - creating depth */}
+                      <svg className="w-full h-full absolute top-1 left-1 z-0 text-primary/30" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <text x="50" y="55" fontSize="45" fontWeight="bold" fontFamily="serif" dominantBaseline="middle" textAnchor="middle" fill="currentColor">R</text>
+                      </svg>
+                      
+                      <svg className="w-full h-full absolute top-2 left-2 z-0 text-primary/20" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <text x="50" y="55" fontSize="45" fontWeight="bold" fontFamily="serif" dominantBaseline="middle" textAnchor="middle" fill="currentColor">R</text>
+                      </svg>
+                      
+                      <div className="absolute inset-0 bg-gradient-to-br from-transparent to-primary/10 z-5"></div>
+                    </div>
                   </div>
                 </div>
               </div>

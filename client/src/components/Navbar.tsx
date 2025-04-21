@@ -29,7 +29,7 @@ const Navbar: React.FC = () => {
         {/* Logo */}
         <Link href="/">
           <a className="font-heading font-bold text-2xl text-primary dark:text-primary">
-            Rakesh<span className="text-slate-800 dark:text-white">.dev</span>
+            Akash<span className="text-slate-800 dark:text-white">.dev</span>
           </a>
         </Link>
         

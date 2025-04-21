@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import ThreeCanvas from './ThreeCanvas';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, FileDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const HeroSection: React.FC = () => {
@@ -49,6 +49,16 @@ const HeroSection: React.FC = () => {
                 asChild
               >
                 <a href="#contact">Contact Me</a>
+              </Button>
+              <Button 
+                size="lg" 
+                variant="secondary" 
+                className="shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                asChild
+              >
+                <a href="/assets/rakesh_resume.pdf" download="rakesh_resume.pdf">
+                  <FileDown className="mr-2 h-4 w-4" /> Download Resume
+                </a>
               </Button>
             </div>
           </motion.div>

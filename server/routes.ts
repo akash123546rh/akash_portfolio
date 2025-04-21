@@ -1,11 +1,16 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
+import express from "express";
+import path from "path";
 import { storage } from "./storage";
 import { contactMessageSchema, type InsertContactMessage } from "@shared/schema";
 import { z } from "zod";
 import { fromZodError } from "zod-validation-error";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Serve static files from client/public directory
+  app.use('/assets', express.static(path.resolve(process.cwd(), 'client', 'public', 'assets')));
+  
   // Contact form submission endpoint
   app.post("/api/contact", async (req, res) => {
     try {

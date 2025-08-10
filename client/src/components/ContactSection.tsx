@@ -205,7 +205,7 @@ const ContactSection: React.FC = () => {
                     </div>
                     <div>
                       <p className="text-sm text-slate-600 dark:text-slate-400">Email</p>
-                      <a href="mailto:contact@rakesh.dev" className="text-primary hover:underline">contact@rakesh.dev</a>
+                      <a href="mailto:contact@rakesh.dev" className="text-primary hover:underline">akashkumar29121@gmail.com</a>
                     </div>
                   </div>
                   
@@ -214,8 +214,8 @@ const ContactSection: React.FC = () => {
                       <MapPin className="h-5 w-5 text-primary" />
                     </div>
                     <div>
-                      <p className="text-sm text-slate-600 dark:text-slate-400">Location</p>
-                      <p>San Francisco, CA</p>
+                      <div className="text-sm text-slate-600 dark:text-slate-400">Kota,Rajasthan,India</div>
+                      <p></p>
                     </div>
                   </div>
                 </div>

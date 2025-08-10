@@ -9,48 +9,48 @@ const EducationSection: React.FC = () => {
   const educationData = [
     {
       id: "edu1",
-      institution: "Stanford University",
-      degree: "Master of Science in Computer Science",
-      period: "2018 - 2020",
-      description: "Specialized in Artificial Intelligence and Machine Learning. Research assistant in the Natural Language Processing lab.",
-      achievements: ["GPA: 3.9/4.0", "Best Research Paper Award", "Graduate Student Fellowship"]
+      institution: "Malviya National Institute of Technology Jaipur",
+      degree: "Computer science and Engineering",
+      period: "2022 - 2026",
+      description: "Specialized in web development and machine learning,DSA,OOps,python c,c++ programming language",
+      achievements: ["CGPA: 7.17/10.0"]
     },
     {
       id: "edu2",
-      institution: "University of California, Berkeley",
-      degree: "Bachelor of Science in Computer Science",
-      period: "2014 - 2018",
-      description: "Focused on Software Engineering and Data Structures. Active member of the Competitive Programming Club.",
-      achievements: ["GPA: 3.8/4.0", "Dean's Honor List", "ACM Programming Contest - 2nd Place"]
-    }
+      institution: "Government Senior secondary School Dadabari kota",
+      degree: "12th standard",
+      period: "2020-2021",
+      description: "Good knowledge of pcm,and high discipline student",
+      achievements: ["Percentage: 97.40/100.0", "Highest percentage in school"]
+    },
+      {
+      id: "edu2",
+      institution: "Government Senior secondary School Mahaveer Nagar III kota kota",
+      degree: "10th standard",
+      period: "2018-2019",
+      description: "High discipline student",
+      achievements: ["Percentage: 94.33/100.0", "District merit list"]
+    },
   ];
 
   // Certification data
   const certificationsData = [
     {
       id: "cert1",
-      name: "AWS Certified Solutions Architect",
-      issuer: "Amazon Web Services",
-      date: "2021",
-      description: "Comprehensive understanding of AWS architecture best practices, with expertise in designing, deploying, and managing applications on AWS.",
-      skills: ["Cloud Architecture", "AWS Services", "Security", "Networking"]
+      name: "Web Development",
+      issuer: "IIT Guhavati",
+      date: "2023",
+      description: "I have involved mern stack project.These project are the industry level",
+      skills: ["Html","CSS","javascript","React","Bootstrap","Node.js","Express.js","Mongodb databse","sql"]
     },
     {
       id: "cert2",
-      name: "Google Professional Data Engineer",
-      issuer: "Google Cloud",
-      date: "2020",
-      description: "Expertise in designing, building, and maintaining data processing systems with a focus on security, reliability, and scalability.",
-      skills: ["Big Data", "Machine Learning", "Data Processing", "GCP Services"]
+      name: "English spoken",
+      issuer: "Josh Talks",
+      date: "2024",
+      description: "Excellent communicstion skills",
+      skills: ["Goofd communication skill in english"]
     },
-    {
-      id: "cert3",
-      name: "Microsoft Certified: Azure Developer Associate",
-      issuer: "Microsoft",
-      date: "2019",
-      description: "Skills in developing cloud solutions using Azure services, including storage, security, compute, and web services.",
-      skills: ["Azure Functions", "App Service", "CosmosDB", "DevOps"]
-    }
   ];
 
   return (

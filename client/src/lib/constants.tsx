@@ -104,32 +104,39 @@ export const SKILLS = [
 // Projects data
 export const PROJECTS = [
   {
-    title: 'E-commerce Platform',
-    description: 'A full-featured online store with cart functionality, payment processing, and admin dashboard.',
-    technologies: ['React', 'Node.js', 'MongoDB', 'Stripe'],
+    title: 'Hotel Management system',
+    description: 'This is full stack web application.Users can perform CRUD operations on property listings, manage user authentication for sign-up and login, and create reviews.Additionally, integrated map functionality for displaying property locations',
+    technologies: ['Html','css','javascript','Express.js', 'Node.js', 'MongoDB', 'Stripe','Bootstrap'],
     liveDemo: 'https://example.com/ecommerce',
-    github: 'https://github.com/rakesh/ecommerce'
+    github: 'https://github.com/akash123546rh/Web_development-Mini-Airbnb-'
   },
   {
-    title: 'Social Media Dashboard',
-    description: 'Analytics dashboard for social media accounts with real-time data visualization.',
-    technologies: ['React', 'D3.js', 'Firebase', 'REST API'],
+    title: 'Food Delivery Application',
+    description: 'Implemented user authentication with sign-up, login, and logout features. Built functionality for adding items to the cart, with detailed order views. Enabled item filtering by category and search by name.Admin Provided with CRUD capabilities for managing item.',
+    technologies: ['Html','css','javascript','React', 'Node.js', 'Express.js', 'Mongodb','Bootstrap'],
     liveDemo: 'https://example.com/dashboard',
-    github: 'https://github.com/rakesh/dashboard'
+    github: 'https://github.com/akash123546rh/Food-delivery_application/tree/master'
   },
   {
-    title: 'Fitness Tracker App',
-    description: 'Mobile-first application for tracking workouts, nutrition, and health metrics.',
-    technologies: ['React Native', 'GraphQL', 'Node.js', 'MongoDB'],
+    title: 'Movie Recommendation system',
+    description: '● Real-time search and filtering by genre, director, and release year. Implemented similarity measures using cosine similarity for recommendations Interactive UI for better user experience. ',
+    technologies: ['python', 'Pandas', 'Numpy', 'Html','css','flask','scikit-learn'],
     liveDemo: 'https://example.com/fitness',
-    github: 'https://github.com/rakesh/fitness'
+    github: 'https://github.com/akash123546rh/Movie_recommender_system/tree/my-new-branch'
   },
   {
-    title: 'AI Content Generator',
-    description: 'Web application that uses AI to generate articles, social media posts, and marketing copy.',
-    technologies: ['Next.js', 'OpenAI API', 'TypeScript', 'Tailwind CSS'],
-    liveDemo: 'https://example.com/ai-content',
-    github: 'https://github.com/rakesh/ai-content'
+    title: 'Malware Detection and classification',
+    description: 'This system detect and classify malware using machine learning algorithms like Random forest,Logisitc Regression,and Neural Network.I have evaluated performance of each model by accuracy f-score adn confusion matrix',
+    technologies: ['Numpy', 'pandas', 'Matplotlib', 'Neurral Network','tensorflow','scikit-learn'],
+    liveDemo: 'https://example.com/fitness',
+    github: 'https://github.com/akash123546rh/Malware_detection-and-Classification'
+  },
+    {
+    title: 'Code synchronization application',
+    description: 'A real‑time, multi‑file coding workspace where teammates can create, organize, edit, run, and download code together—complete with live sync, chat, presence indicators, AI Copilot, collaborative drawing, rich theming, and auto‑detected syntax highlighting for dozens of languages.',
+    technologies: ['React', 'Typescript', 'Tailwind css', 'socket-io','Node.js','Express.js','Docker'],
+    liveDemo: 'https://akash-codecollab-ret3.vercel.app/',
+    github: 'https://github.com/akash123546rh/Code_Synchrozation_Application'
   }
 ];
 
@@ -137,22 +144,22 @@ export const PROJECTS = [
 export const SOCIAL_LINKS = [
   {
     name: 'LinkedIn',
-    url: 'https://linkedin.com/in/rakesh',
+    url: 'https://www.linkedin.com/in/akash-prajapat-2a9ab12b1/',
     icon: <Linkedin className="h-5 w-5" />
   },
   {
     name: 'GitHub',
-    url: 'https://github.com/rakesh',
+    url: 'https://github.com/akash123546rh',
     icon: <Github className="h-5 w-5" />
   },
   {
     name: 'Twitter',
-    url: 'https://twitter.com/rakesh',
+    url: 'https://x.com/prajapat35337',
     icon: <Twitter className="h-5 w-5" />
   },
   {
     name: 'Email',
-    url: 'mailto:contact@rakesh.dev',
+    url: 'mailto:akashkumar29121@gmail.com',
     icon: <Mail className="h-5 w-5" />
   }
 ];

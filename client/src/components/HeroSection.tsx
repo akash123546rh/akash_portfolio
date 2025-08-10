@@ -27,8 +27,8 @@ const HeroSection: React.FC = () => {
             <h1 className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl mb-4">
               <span className="relative">
                 <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-violet-500 dark:from-primary dark:to-violet-400">
-                  Hi, I'm <span className="relative inline-block">
-                    Rakesh
+                  Hi, I'm Akash<span className="relative inline-block">
+                   
                     <motion.span 
                       className="absolute -bottom-1 left-0 w-full h-1 bg-gradient-to-r from-primary to-violet-500"
                       initial={{ width: 0 }}
@@ -69,7 +69,7 @@ const HeroSection: React.FC = () => {
                 className="shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
                 asChild
               >
-                <a href="/assets/rakesh_resume.pdf" download="rakesh_resume.pdf">
+                <a href="/assets/akash_resume.pdf" download="akash_resume.pdf">
                   <FileDown className="mr-2 h-4 w-4" /> Download Resume
                 </a>
               </Button>
@@ -92,7 +92,7 @@ const HeroSection: React.FC = () => {
                     <div className="absolute w-full h-full transform-style-preserve-3d group-hover:rotate-y-12 group-hover:rotate-x-12 transition-transform duration-500">
                       {/* 3D layered SVG */}
                       <svg className="w-full h-full absolute top-0 left-0 z-10 drop-shadow-[0_0_8px_rgba(var(--primary-rgb),0.5)]" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                        <text x="50" y="55" fontSize="45" fontWeight="bold" fontFamily="serif" dominantBaseline="middle" textAnchor="middle" fill="currentColor">R</text>
+                        <text x="50" y="55" fontSize="45" fontWeight="bold" fontFamily="serif" dominantBaseline="middle" textAnchor="middle" fill="currentColor">A</text>
                         <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" strokeWidth="1" className="opacity-60" />
                         <path d="M 50,10 A 40,40 0 0 1 90,50" fill="none" stroke="currentColor" strokeWidth="2" className="opacity-80" />
                         <path d="M 90,50 A 40,40 0 0 1 50,90" fill="none" stroke="currentColor" strokeWidth="2" className="opacity-80" />
